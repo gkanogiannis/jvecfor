@@ -1,13 +1,28 @@
-# jfecfor NEWS
+# jvecfor NEWS
 
 ## Changes in jvecfor 1.2.0 with java backend 4.0.1 (2026-10)
 
 * Release of Bioconductor Version 3.24
-* Update jfector backend to v4.0.1
+* Update jvector backend to v4.0.1
 * Examples, vignette and tests now skip when Java < 20 is on PATH,
   instead of failing (fixes build ERROR on hosts with an older JVM)
 * Look for Java in JAVA_HOME as well as on PATH, and use whichever is
   Java >= 20
+
+## Changes in jvecfor 1.0.3 (2026-09-28)
+
+* Fix fastFindKNN() returning distances as character on Windows, where
+  Java writes CRLF line endings
+
+## Changes in jvecfor 1.0.2 (2026-09-28)
+
+* Remaining Java integration tests in test-utils.R now also skip when
+  Java < 20 is on PATH
+
+## Changes in jvecfor 1.0.1 (2026-09-27)
+
+* Examples, vignette and tests now skip when Java < 20 is on PATH,
+  instead of failing (fixes build ERROR on kunpeng2)
 
 ## Changes in jvecfor 1.0.0 with java backend 4.0.0-rc.8 (2026-04-30)
 
