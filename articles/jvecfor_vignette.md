@@ -393,7 +393,7 @@ g_number  <- fastMakeSNNGraph(pca, k = 15, snn.type = "number")
 # Edge weight ranges differ between types
 summary(igraph::E(g_rank)$weight)
 #>      Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
-#>  0.000001  6.500000  9.000000  8.707383 11.000000 14.500000
+#>  0.000001  6.500000  9.000000  8.706542 11.000000 14.500000
 summary(igraph::E(g_jaccard)$weight)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
 #> 0.03226 0.03226 0.06667 0.07545 0.10345 0.45455
