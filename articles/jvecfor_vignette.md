@@ -373,7 +373,7 @@ class(g_snn)
 igraph::vcount(g_snn)   # 300 — one vertex per cell
 #> [1] 300
 igraph::ecount(g_snn)   # weighted undirected edges
-#> [1] 34458
+#> [1] 34471
 ```
 
 The `snn.type` argument controls how edge weights are computed:
@@ -396,7 +396,7 @@ summary(igraph::E(g_rank)$weight)
 #>  0.000001  6.500000  9.000000  8.707383 11.000000 14.500000
 summary(igraph::E(g_jaccard)$weight)
 #>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-#> 0.03226 0.03226 0.06667 0.07545 0.10345 0.45455
+#> 0.03226 0.03226 0.06667 0.07544 0.10345 0.45455
 ```
 
 ### K-Nearest Neighbor graph
@@ -429,8 +429,8 @@ message(
 membership_vec <- igraph::membership(louvain)
 table(membership_vec)
 #> membership_vec
-#>  1  2  3  4 
-#> 36 98 70 96
+#>   1   2   3   4 
+#>  37  96  66 101
 ```
 
 Leiden clustering (when available via
@@ -692,7 +692,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] igraph_2.3.4     jvecfor_1.3.0    BiocStyle_2.40.0
+#> [1] igraph_2.3.4     jvecfor_1.3.1    BiocStyle_2.40.0
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] Matrix_1.7-6        jsonlite_2.0.0      compiler_4.6.2     

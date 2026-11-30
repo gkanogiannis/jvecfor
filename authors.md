@@ -12,13 +12,14 @@ Source:
 
 Gkanogiannis A (2026). *jvecfor: Fast K-Nearest Neighbor Search for
 Single-Cell Analysis*.
-[doi:10.5281/zenodo.18856296](https://doi.org/10.5281/zenodo.18856296).
-<https://github.com/gkanogiannis/jvecfor>.
+[doi:10.18129/B9.bioc.jvecfor](https://doi.org/10.18129/B9.bioc.jvecfor).
+R package version 1.3.1, <https://bioconductor.org/packages/jvecfor>.
 
     @Manual{,
       title = {jvecfor: Fast K-Nearest Neighbor Search for Single-Cell Analysis},
       author = {Anestis Gkanogiannis},
       year = {2026},
-      doi = {10.5281/zenodo.18856296},
-      url = {https://github.com/gkanogiannis/jvecfor},
+      note = {R package version 1.3.1},
+      doi = {10.18129/B9.bioc.jvecfor},
+      url = {https://bioconductor.org/packages/jvecfor},
     }
