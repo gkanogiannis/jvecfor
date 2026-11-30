@@ -12,11 +12,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, ubuntu-24.04, windows-2022, windows-2025, macos-14, macos-15]
-        ## Test using both Bioconductor devel and release
-        bioc-version: [devel, release]
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        ## Bioconductor release and its R version; devel is tested in Docker below
+        bioc-version: ['3.24']
+        r-version: ['4.6']
 
     runs-on: ${{ matrix.os }}
+
+    env:
+      R_BIOC_VERSION: ${{ matrix.bioc-version }}
 
     steps:
 
@@ -32,11 +36,10 @@ jobs:
         if: runner.os != 'Windows'
         run: make install
 
-      - name: Setup R and Bioconductor
-        uses: grimbough/bioc-actions/setup-bioc@devel
+      - name: Setup R
+        uses: r-lib/actions/setup-r@v2
         with:
-          bioc-version: ${{ matrix.bioc-version }}
-          bioc-mirror: https://ftp.gwdg.de/pub/misc/bioconductor
+          r-version: ${{ matrix.r-version }}
           use-public-rspm: true
 
       - name: Install pandoc
@@ -45,49 +48,31 @@ jobs:
       - name: Install dependencies
         uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          cache-version: 1
+          cache-version: 2
+          extra-packages: |
+            any::rcmdcheck
+            bioc::BiocCheck
+          needs: check
 
-      - name: Build, Install, Check
-        id: build-install-check
-        uses: grimbough/bioc-actions/build-install-check@devel
+      ## uploads the check directory if the check fails
+      - name: R CMD check
+        uses: r-lib/actions/check-r-package@v2
         with:
-          package-directory: '.'
+          args: 'c("--no-manual", "--timings")'
+          error-on: '"warning"'
 
       ## Turn off the checks that we know will fail
       ## Cause the workflow to error if any new errors appear
-      - name: Run BiocCheck with arguments
-        uses: grimbough/bioc-actions/run-BiocCheck@devel
-        with:
-          package-directory: '.'
-          arguments: '--no-check-bioc-views --no-check-vignettes --no-check-bioc-help'
-          error-on: 'error'
-
-      ## upload the Rcheck folder regardless of success of failure
-      - name: Upload output
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ${{ matrix.os }}-bioc-${{ matrix.bioc-version}}-Rcheck
-          path: |
-            ${{ steps.build-install-check.outputs.check-dir }}
-
-      ## upload source and binary packages
-      - name: Upload check output
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.os }}-bioc-${{ matrix.bioc-version}}-pkgs
-          path: |
-            ${{ steps.build-install-check.outputs.source-tarball }}
-            ${{ steps.build-install-check.outputs.package-binary }}
-
-
-      - name: Upload install log if that step fails
-        if: always() && (steps.build-install-check.outcome == 'failure')
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.os }}-bioc-${{ matrix.bioc-version}}-install_log
-          path: |
-            ${{ steps.build-install-check.outputs.install-log }}
+      - name: BiocCheck
+        run: |
+          BiocCheck::BiocCheck(
+            dir('check', 'tar.gz$', full.names = TRUE),
+            `quit-with-status` = TRUE,
+            `no-check-bioc-views` = TRUE,
+            `no-check-vignettes` = TRUE,
+            `no-check-bioc-help` = TRUE
+          )
+        shell: Rscript {0}
 
   using-bioc-docker:
     name: Docker Devel
