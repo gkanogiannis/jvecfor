@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">jvecfor</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,7 +60,7 @@ Gkanogiannis</h4>
                   <a class="author_email" href="mailto:#"></a><a href="mailto:anestis@gkanogiannis.com" class="email">anestis@gkanogiannis.com</a>
       
                   
-            <h4 data-toc-skip class="date">2026-11-24</h4>
+            <h4 data-toc-skip class="date">2026-11-30</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/gkanogiannis/jvecfor/blob/devel/vignettes/jvecfor_vignette.Rmd" class="external-link"><code>vignettes/jvecfor_vignette.Rmd</code></a></small>
       <div class="d-none name"><code>jvecfor_vignette.Rmd</code></div>
@@ -91,7 +91,7 @@ implements two algorithms:</p>
 <strong>HNSW-DiskANN</strong> (<code>type = "ann"</code>) –
 approximate KNN via Hierarchical Navigable Small World graphs, with
 SIMD-accelerated distance computation (AVX2/AVX-512). O(log n) query
-time; ~2× faster than <em><a href="https://bioconductor.org/packages/3.23/BiocNeighbors" class="external-link">BiocNeighbors</a></em>
+time; ~2× faster than <em><a href="https://bioconductor.org/packages/3.24/BiocNeighbors" class="external-link">BiocNeighbors</a></em>
 at n ≥ 100K cells.</li>
 <li>
 <strong>VP-tree</strong> (<code>type = "knn"</code>) — exact KNN
@@ -263,7 +263,7 @@ integer matrix of 1-based neighbor indices; <code>$distance</code> is a
 <span><span class="co">#&gt; [1]   1 298</span></span></code></pre></div>
 <p>This output is structurally identical to
 <code><a href="https://rdrr.io/pkg/BiocNeighbors/man/findKNN.html" class="external-link">BiocNeighbors::findKNN()</a></code>, so existing code that passes
-<code>nn$index</code> to <em><a href="https://bioconductor.org/packages/3.23/bluster" class="external-link">bluster</a></em>
+<code>nn$index</code> to <em><a href="https://bioconductor.org/packages/3.24/bluster" class="external-link">bluster</a></em>
 or other Bioconductor tools works without modification.</p>
 </div>
 <div class="section level3">
@@ -502,7 +502,7 @@ consuming all physical cores and interfering with co-located jobs.</p>
 <p>The <code><a href="../reference/fastMakeSNNGraph.html">fastMakeSNNGraph()</a></code> and
 <code><a href="../reference/fastMakeKNNGraph.html">fastMakeKNNGraph()</a></code> wrappers build <em><a href="https://CRAN.R-project.org/package=igraph" class="external-link">igraph</a></em> objects
 directly from the PC matrix, combining <code><a href="../reference/fastFindKNN.html">fastFindKNN()</a></code> with
-<em><a href="https://bioconductor.org/packages/3.23/bluster" class="external-link">bluster</a></em>’s
+<em><a href="https://bioconductor.org/packages/3.24/bluster" class="external-link">bluster</a></em>’s
 graph constructors.</p>
 <div class="section level3">
 <h3 id="shared-nearest-neighbor-graph">Shared Nearest-Neighbor graph<a class="anchor" aria-label="anchor" href="#shared-nearest-neighbor-graph"></a>
@@ -524,7 +524,7 @@ graph constructors.</p>
 <span><span class="fu">igraph</span><span class="fu">::</span><span class="fu"><a href="https://r.igraph.org/reference/gorder.html" class="external-link">vcount</a></span><span class="op">(</span><span class="va">g_snn</span><span class="op">)</span>   <span class="co"># 300 — one vertex per cell</span></span>
 <span><span class="co">#&gt; [1] 300</span></span>
 <span><span class="fu">igraph</span><span class="fu">::</span><span class="fu"><a href="https://r.igraph.org/reference/gsize.html" class="external-link">ecount</a></span><span class="op">(</span><span class="va">g_snn</span><span class="op">)</span>   <span class="co"># weighted undirected edges</span></span>
-<span><span class="co">#&gt; [1] 34471</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 34458</span></span></code></pre></div>
 <p>The <code>snn.type</code> argument controls how edge weights are
 computed:</p>
 <table class="table">
@@ -598,8 +598,8 @@ single-cell analysis. Here we use the Louvain algorithm:</p>
 <span><span class="va">membership_vec</span> <span class="op">&lt;-</span> <span class="fu">igraph</span><span class="fu">::</span><span class="fu"><a href="https://r.igraph.org/reference/communities.html" class="external-link">membership</a></span><span class="op">(</span><span class="va">louvain</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">membership_vec</span><span class="op">)</span></span>
 <span><span class="co">#&gt; membership_vec</span></span>
-<span><span class="co">#&gt;   1   2   3   4 </span></span>
-<span><span class="co">#&gt;  37  96  66 101</span></span></code></pre></div>
+<span><span class="co">#&gt;  1  2  3  4 </span></span>
+<span><span class="co">#&gt; 36 98 70 96</span></span></code></pre></div>
 <p>Leiden clustering (when available via <em><a href="https://CRAN.R-project.org/package=igraph" class="external-link">igraph</a></em> ≥ 1.3)
 gives finer control over community resolution:</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
@@ -688,7 +688,7 @@ apply the same pipeline to real data:</p>
 <div class="section level2">
 <h2 id="comparing-with-biocneighbors">Comparing with BiocNeighbors<a class="anchor" aria-label="anchor" href="#comparing-with-biocneighbors"></a>
 </h2>
-<p>jvecfor is designed as a drop-in replacement for <em><a href="https://bioconductor.org/packages/3.23/BiocNeighbors" class="external-link">BiocNeighbors</a></em>.
+<p>jvecfor is designed as a drop-in replacement for <em><a href="https://bioconductor.org/packages/3.24/BiocNeighbors" class="external-link">BiocNeighbors</a></em>.
 The two calls below are functionally equivalent and return identically
 structured output:</p>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
@@ -874,7 +874,7 @@ unavailable, wrap calls with <code>tryCatch</code>:</p>
 <span><span class="co">#&gt; [1] stats     graphics  grDevices utils     datasets  methods   base     </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; other attached packages:</span></span>
-<span><span class="co">#&gt; [1] igraph_2.3.4     jvecfor_1.2.0    BiocStyle_2.40.0</span></span>
+<span><span class="co">#&gt; [1] igraph_2.3.4     jvecfor_1.3.0    BiocStyle_2.40.0</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
 <span><span class="co">#&gt;  [1] Matrix_1.7-6        jsonlite_2.0.0      compiler_4.6.2     </span></span>

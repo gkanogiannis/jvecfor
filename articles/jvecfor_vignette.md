@@ -21,7 +21,7 @@ algorithms:
 - **HNSW-DiskANN** (`type = "ann"`) – approximate KNN via Hierarchical
   Navigable Small World graphs, with SIMD-accelerated distance
   computation (AVX2/AVX-512). O(log n) query time; ~2× faster than
-  *[BiocNeighbors](https://bioconductor.org/packages/3.23/BiocNeighbors)*
+  *[BiocNeighbors](https://bioconductor.org/packages/3.24/BiocNeighbors)*
   at n ≥ 100K cells.
 - **VP-tree** (`type = "knn"`) — exact KNN using vantage-point trees.
   Deterministic; ideal for small datasets or ground-truth validation.
@@ -149,7 +149,7 @@ range(nn$index)
 This output is structurally identical to
 [`BiocNeighbors::findKNN()`](https://rdrr.io/pkg/BiocNeighbors/man/findKNN.html),
 so existing code that passes `nn$index` to
-*[bluster](https://bioconductor.org/packages/3.23/bluster)* or other
+*[bluster](https://bioconductor.org/packages/3.24/bluster)* or other
 Bioconductor tools works without modification.
 
 ### Algorithm choice: ANN vs. exact
@@ -350,7 +350,7 @@ and
 wrappers build *[igraph](https://CRAN.R-project.org/package=igraph)*
 objects directly from the PC matrix, combining
 [`fastFindKNN()`](https://gkanogiannis.github.io/jvecfor/reference/fastFindKNN.md)
-with *[bluster](https://bioconductor.org/packages/3.23/bluster)*’s graph
+with *[bluster](https://bioconductor.org/packages/3.24/bluster)*’s graph
 constructors.
 
 ### Shared Nearest-Neighbor graph
@@ -373,7 +373,7 @@ class(g_snn)
 igraph::vcount(g_snn)   # 300 — one vertex per cell
 #> [1] 300
 igraph::ecount(g_snn)   # weighted undirected edges
-#> [1] 34471
+#> [1] 34458
 ```
 
 The `snn.type` argument controls how edge weights are computed:
@@ -429,8 +429,8 @@ message(
 membership_vec <- igraph::membership(louvain)
 table(membership_vec)
 #> membership_vec
-#>   1   2   3   4 
-#>  37  96  66 101
+#>  1  2  3  4 
+#> 36 98 70 96
 ```
 
 Leiden clustering (when available via
@@ -542,7 +542,7 @@ sce$cluster <- as.factor(igraph::membership(lou_sce))
 ## Comparing with BiocNeighbors
 
 jvecfor is designed as a drop-in replacement for
-*[BiocNeighbors](https://bioconductor.org/packages/3.23/BiocNeighbors)*.
+*[BiocNeighbors](https://bioconductor.org/packages/3.24/BiocNeighbors)*.
 The two calls below are functionally equivalent and return identically
 structured output:
 
@@ -692,7 +692,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] igraph_2.3.4     jvecfor_1.2.0    BiocStyle_2.40.0
+#> [1] igraph_2.3.4     jvecfor_1.3.0    BiocStyle_2.40.0
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] Matrix_1.7-6        jsonlite_2.0.0      compiler_4.6.2     
