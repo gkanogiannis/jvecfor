@@ -107,8 +107,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: /usr/local/lib/R/site-library
-          key: docker-1
-          restore-keys: docker-
+          key: docker-${{ matrix.bioc-version }}-1
+          restore-keys: docker-${{ matrix.bioc-version }}-
 
       ## we can use BiocManager to install binary packages in the Docker container
       - name: Install dependencies
